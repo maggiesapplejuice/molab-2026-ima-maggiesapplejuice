@@ -38,12 +38,41 @@
 - Alerts depend on my server (a free Google Cloud VM) staying up.
 - Underground there's often no signal, so a late train change can't always reach the phone.
 
-**Plans (week 14):** fix what comes up in friend testing, record a demo of a real trip from the "Leave now" push to the platform, final presentation.
+**Plans (week 14)**
+- Now that anyone can download it, give Chud to 2–3 friends who take the subway and write down where they get stuck
+- Fix what comes up, record a demo of a real trip from the "Leave now" push to the platform, final presentation
+
+**Final presentation checklist**
+
+- **App buildable:** iOS app in `ios/`, FastAPI server in `backend/`, setup steps in the repo README
+- **Testable by another person:** anyone can download Chud from the App Store (jht9629-nyu is also a collaborator on the repo)
+- **Sources:**
+  - [MTA real-time GTFS feeds](https://api.mta.info/) for live train times
+  - Apple docs: ActivityKit (Live Activities), EventKit (calendar), Time Sensitive notifications / APNs, MapKit
+  - [Google Calendar API](https://developers.google.com/calendar)
+  - [FastAPI](https://fastapi.tiangolo.com/), Google Cloud (free VM)
+  - Claude (Anthropic) for event-aware notification wording, and AI coding help
+  - [Hacking with Swift: 100 Days of SwiftUI](https://www.hackingwithswift.com/100/swiftui)
+  - Fonts: Permanent Marker, Patrick Hand (Google Fonts)
+- **Lessons learned:**
+  - Pick a project you can test on yourself every day. That's why I switched from SOS to Chud.
+  - Live transit data is messy (trains vanish from the feed, no signal underground), so the app has to plan for missing data.
+  - Getting through App Store review takes a lot besides features: privacy manifest, account deletion, permission wording, support pages.
+- **Possible next steps:** Google verification so anyone can connect Google Calendar, learn each person's walk time from real trips, handle no-signal stations better, buses and LIRR / Metro-North, Apple Watch.
+
+**Questions**
+- Is it worth going through Google's verification before the final, or is iPhone calendar enough for the demo?
+- When there's no signal underground, is it better to warn people before they go down, or to just trust the last plan?
+- For a real app, should the server move off the free VM, and what would you use?
 
 ---
 ## Week 12
 
-**Progress:** Used Chud on my own phone every day to see when it was wrong (too early, too late, wrong train). No new commits this week.
+**Progress:** No new commits this week. The plan was to use Chud for my own subway trips instead of adding features.
+
+**Problems**
+- Only I could test it. Installing from Xcode works for my phone, but friends can't install it that way, so testing with other people had to wait.
+- The Lock Screen Live Activity wasn't always updating correctly (fixed in week 13).
 
 **Plans:** Get Chud ready for the App Store so friends can install it without Xcode.
 
