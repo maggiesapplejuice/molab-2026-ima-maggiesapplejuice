@@ -77,13 +77,6 @@
 - **Privacy:** Is a 6-letter code enough, or should only my saved contact be able to open the alert?
 - **Push notifications** need a paid Apple developer account and Firebase Cloud Functions (Blaze plan). That's why it's a stretch goal.
 - **Code vs link in the text:** a tappable link is easier for a parent, but needs Universal Links and a website.
-
-### Feedback from my pair
-- Partner: Siksaka
-- What they liked:
-- What was confusing:
-- What I'm changing:
-
 ---
 
 ### Progress | Problems | Plans | Questions
