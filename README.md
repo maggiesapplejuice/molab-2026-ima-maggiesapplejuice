@@ -9,9 +9,71 @@
   - [yes] watched at least one WWDC video
   - [yes] uploaded profile photo to HOS-Lobby app
 ---
+## Folders
+
+| Folder | What's in it |
+|---|---|
+| [`week-01`](week-01) – [`week-03`](week-03) | Swift playgrounds and first SwiftUI app |
+| [`week-04`](week-04) – [`week-09`](week-09) | SOS safety app, one Xcode project per week |
+| [`week-10`](week-10) | Final project proposal (SOS) |
+| Weeks 11–14 | Final project **Chud** lives in its own repo: [maggiesapplejuice/chud](https://github.com/maggiesapplejuice/chud) (private, jht9629-nyu is a collaborator) |
+
+---
+## Week 13
+
+**Repo:** [maggiesapplejuice/chud](https://github.com/maggiesapplejuice/chud) · [commits](https://github.com/maggiesapplejuice/chud/commits/main)
+
+**Progress:** **Chud is live on the App Store.** Builds 3–18 (Dec 1–2) got it through review:
+- **App Store prep:** app icon, support and privacy contact, privacy manifest, privacy policy links, a neutral permission button (Apple doesn't allow "Allow" buttons that push you to accept).
+- **Account deletion** that removes everything on the server, plus clear errors if it fails.
+- **Calendar:** iPhone calendar now syncs in near real time, and moved or deleted events are cleaned up. Google sign-in is hidden until Google verifies the app.
+- **Fixed changing your home address:** old routes are dropped when a place moves.
+- **Final look:** crayon fonts, a cobalt / orange-red palette, a new blueberry chud icon and logo animation.
+- **Onboarding:** shorter calendar step, a note for events without a location, and a pace step that asks "Maps says 7 minutes, how long does it really take you?"
+- **"Go now" is red** so it stands out. Lock Screen Live Activity fix.
+- **Server:** each user's work runs in isolation, inputs have limits, 23 backend tests (engine, routing, calendar, worker).
+
+**Problems**
+- Google Calendar needs Google's verification before people outside my test list can sign in, so for now it's iPhone calendar only.
+- Alerts depend on my server (a free Google Cloud VM) staying up.
+- Underground there's often no signal, so a late train change can't always reach the phone.
+
+**Plans (week 14):** fix what comes up in friend testing, record a demo of a real trip from the "Leave now" push to the platform, final presentation.
+
+---
+## Week 12
+
+**Progress:** Used Chud on my own phone every day to see when it was wrong (too early, too late, wrong train). No new commits this week.
+
+**Plans:** Get Chud ready for the App Store so friends can install it without Xcode.
+
+---
+## Week 11
+
+### Pivot: from SOS to Chud (a subway leave-time app)
+
+My final project is now **Chud**, an app that tells you the exact second to walk out the door to catch your train. SOS (Weeks 4–10) stays in this repo as my homework.
+
+**Why I switched:** I take the subway every day and either wait on the platform or watch the doors close. SOS is something I hope nobody needs, so it's hard to test with real people. Chud I can test on myself every morning.
+
+**Why a new repo:** it has two parts, the SwiftUI app (`ios/`) and a Python server (`backend/`), and it already had its own commit history.
+
+**What Chud does**
+1. **Reads your calendar** (Google or iPhone). Every event with an address becomes a trip.
+2. **Finds the subway route** between home and the event, including transfers.
+3. **Watches the MTA's live train times** every 10 seconds, picks the latest train that still gets you there on time, and counts back your walk to the station.
+4. **Sends a Time Sensitive "Leave now" push** at that second, plus "Hurry" if the train gets earlier and a new plan if it's cancelled.
+5. **Lock Screen Live Activity** with a countdown about 20 minutes before.
+6. **Learns your walk:** after 5 trips, your real walking times replace the default guesses.
+
+**Progress:** onboarding, home address search, Today screen with the countdown, map of places, Lock Screen countdown. Hand-drawn graph-paper design. Event-aware notification wording (Claude, with a keyword fallback). Server on a free Google Cloud VM, 13 backend tests.
+
+**Problems:** MTA live data is messy (trains vanish from the feed, no signal underground), Google Calendar sign-in needs Google's approval, and alerts stop if the server goes down.
+
+---
 ## Week 10
 
-**Folder:** [`week 10/`](week%2010)
+**Folder:** [`week-10/`](week-10)
 
 ### Final project proposal
 
@@ -118,7 +180,7 @@
 - Should texts use a link instead of a code? A link would need a website or Universal Links.
 
 ### Part 2: Homework (Firebase multi-user experience)
-**Project:** [`week 9/`](./week%209): `LiveAlert.swift` (new), `ContentView.swift`, `Evidence.swift`, `MyApp.swift`, [`firestore.rules`](./week%209/firestore.rules)
+**Project:** [`week-09/`](./week-09): `LiveAlert.swift` (new), `ContentView.swift`, `Evidence.swift`, `MyApp.swift`, [`firestore.rules`](./week-09/firestore.rules)
 
 My multi-user twist: instead of my SOS alert being a text that just sits there, the person I text can **follow my alert live in the app**, and I can see that they're coming.
 
@@ -130,7 +192,7 @@ My multi-user twist: instead of my SOS alert being a text that just sits there, 
 - **I see it right away:** The alert screen listens to the same document (`addSnapshotListener`) and shows "Mom is on the way · 30 sec ago" with a success buzz, so I know without reading.
 - **Ending:** Swiping the alert away marks it "ended" and stops sending location. The follower's map turns gray and says ALERT ENDED.
 - **Each responder only writes their own entry** (`responders.<their uid>`), so two people answering at once don't overwrite each other.
-- **Security rules** ([`firestore.rules`](./week%209/firestore.rules)): you can only open an alert if you know the code (`get`, no `list`). Only the person who started it can move it or end it. Everyone else can only change their own answer.
+- **Security rules** ([`firestore.rules`](./week-09/firestore.rules)): you can only open an alert if you know the code (`get`, no `list`). Only the person who started it can move it or end it. Everyone else can only change their own answer.
 - The location code moved up from the evidence section to the alert screen, so the evidence stamps and the live alert share one `LocationFetcher`.
 - **Without Firebase the app still works.** If `GoogleService-Info.plist` is missing, the app skips Firebase instead of crashing, and the Live alert card says it's off. The plist is in `.gitignore` so my Firebase keys aren't in this public repo.
 
@@ -148,7 +210,7 @@ My multi-user twist: instead of my SOS alert being a text that just sits there, 
 - Past assignments: Weeks 1–7 all have folders in this repo already.
 
 ### Part 2: Homework (video manipulation app)
-**Project:** [`week 8/`](./week%208): `VideoEvidence.swift` (new), `Evidence.swift`
+**Project:** [`week-08/`](./week-08): `VideoEvidence.swift` (new), `Evidence.swift`
 
 I added evidence videos to my SOS app. My twist on the 08-CameraRecorder demo is that the "filter" isn't a look. It writes the time and GPS location onto every frame, so the video itself shows when and where it was filmed.
 
@@ -192,7 +254,7 @@ I added evidence videos to my SOS app. My twist on the 08-CameraRecorder demo is
 - **Time spent:** 10 hours
 
 ### Part 2: Homework
-**`week 7/week 7/Evidence.swift`, `ContentView.swift`, `PhotoHelpers.swift`**: added photos to my SOS app and made the alert screen simpler.
+**`week-07/week 7/Evidence.swift`, `ContentView.swift`, `PhotoHelpers.swift`**: added photos to my SOS app and made the alert screen simpler.
 
 - **Contact photos:** you can add a photo to your emergency contact with `PhotosPicker`, either when you add them or by tapping their circle later. When you're panicking, a face is faster to recognize than a name. Without a photo it shows their initials.
 - Each contact photo is shrunk to 300 px and saved as its own JPEG in the Documents folder, and `contacts.json` only keeps the file name. Every new photo gets a new random file name, so SwiftUI notices the change and redraws. Older contacts without a photo still load because of `decodeIfPresent`.
@@ -231,7 +293,7 @@ I added evidence videos to my SOS app. My twist on the 08-CameraRecorder demo is
 - **Time spent:** 10 hours
 
 ### Part 2: Homework
-**`week 6/ContentView.swift`**: added a new way of saving data to my SOS app.
+**`week-06/ContentView.swift`**: added a new way of saving data to my SOS app.
 
 - You can now save **multiple emergency contacts** instead of just one. Before, I used `@AppStorage`, which can only hold single values like one name and one phone number, not a list.
 - Each contact is a `Codable` struct, and the whole list is saved as a JSON file (`contacts.json`) in the app's Documents folder, like the 06-ImageEditDemoJSON demo from class
@@ -261,7 +323,7 @@ I added evidence videos to my SOS app. My twist on the 08-CameraRecorder demo is
 - **Time spent:** 10 hours
 
 ### Part 2: Homework
-**`week 5/ContentView.swift`**: updated my two-tab SOS app from Week 4.
+**`week-05/ContentView.swift`**: updated my two-tab SOS app from Week 4.
 
 - Added haptics: a small buzz on each count (3, 2, 1) and a strong warning buzz when the alert screen opens
 - Added a "Call 911" button that always shows, even if no emergency contact is saved
@@ -291,7 +353,7 @@ I added evidence videos to my SOS app. My twist on the 08-CameraRecorder demo is
 - **Time spent:** 10 hours
 
 ### Part 2: Homework
-**`week 4/ContentView.swift`**: a two-tab emergency app built in SwiftUI.
+**`week-04/ContentView.swift`**: a two-tab emergency app built in SwiftUI.
 
 - **SOS tab:** a big red button you have to hold for 3 seconds. It counts down 3, 2, 1, and if you let go early it cancels. After 3 seconds it opens a red alert screen with buttons to call or text your emergency contact. The text opens Messages with your alert message already filled in. The screen also shows your blood type and allergies.
 - **Profile tab:** a form for your name, photo, emergency contact, medical info (blood type, allergies, medications), and a custom alert message. Everything is saved on the phone with `@AppStorage`, so the SOS tab can use it right away.
@@ -338,9 +400,9 @@ I added evidence videos to my SOS app. My twist on the 08-CameraRecorder demo is
 | 14 | Optionals, nil coalescing, and checkpoint |
 
 ### Part 2: Text art playground
-**`Week02/week2.playground`**: apple ASCII art using variables, loops, and string manipulation.
+**`week-02/week2.playground`**: apple ASCII art using variables, loops, and string manipulation.
 
-**Project link:** https://github.com/maggiesapplejuice/molab-2026-ima-maggiesapplejuice/tree/main/week2.playground
+**Project link:** https://github.com/maggiesapplejuice/molab-2026-ima-maggiesapplejuice/tree/main/week-02/week2.playground
 
 **Issues/errors:** No major issues, mostly the normal learning curve of getting comfortable with newer Swift concepts like classes and protocols.
 
