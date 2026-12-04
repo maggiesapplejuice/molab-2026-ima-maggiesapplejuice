@@ -2,6 +2,22 @@
 
 **Code:** `ios/` is the SwiftUI app (open `ios/LeaveNow.xcodeproj`), `backend/` is the FastAPI server. Chud as of Dec 2, build 18, the App Store version (chud commit `f298611`). Full history and setup steps: [maggiesapplejuice/chud](https://github.com/maggiesapplejuice/chud).
 
+### How to try Chud
+
+**On an iPhone (easiest, the full app):** download [Chud: Five More Minutes](https://apps.apple.com/us/app/chud-five-more-minutes/id6841809224) from the App Store. This is the only way to get the real calendar, live trains and "Leave now" alerts.
+
+**On a Mac, in Xcode (demo mode, no server needed):**
+1. Click the green **Code** button → **Download ZIP**, and unzip it.
+2. Double-click `week-13/ios/LeaveNow.xcodeproj` to open it in Xcode.
+3. Click **LeaveNow** in the left sidebar → **Signing & Capabilities** → set **Team** to your own Apple ID. Do the same for **LeaveNowWidgets**.
+4. At the top of Xcode, pick an iPhone simulator (for example iPhone 17).
+5. **Product → Scheme → Edit Scheme → Run → Arguments** → **+** under "Arguments Passed On Launch" → type `-demo`.
+6. Press **▶ Run**.
+
+The simulator opens Chud with a sample trip, with no sign-in or server. Use `-demo-go` instead of `-demo` to see the red "Go. Now." screen. Without `-demo`, the app stops at sign-in, because **Developer sign-in** only works with a server running on your own Mac (see **Run it on your Mac** in the [chud README](https://github.com/maggiesapplejuice/chud#run-it-on-your-mac-5-minutes)).
+
+**Where the code is:** `ios/LeaveNow/Views/` has the screens (`TodayView.swift` is the main one), `ios/LeaveNow/` has the app logic, `ios/LeaveNowWidgets/` has the Lock Screen countdown, and `backend/leavenow/` has the server (`engine.py` works out the leave time).
+
 **Progress:** **Chud is live on the App Store.** Builds 3–18 (Dec 1–2) got it through review:
 - **App Store prep:** app icon, support and privacy contact, privacy manifest, privacy policy links, a neutral permission button (Apple doesn't allow "Allow" buttons that push you to accept).
 - **Account deletion** that removes everything on the server, plus clear errors if it fails.

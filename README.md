@@ -23,6 +23,8 @@
 
 **Repo:** [maggiesapplejuice/chud](https://github.com/maggiesapplejuice/chud) · [commits](https://github.com/maggiesapplejuice/chud/commits/main)
 
+**Try it:** [Chud on the App Store](https://apps.apple.com/us/app/chud-five-more-minutes/id6841809224), or run the code in [`week-13`](week-13) (steps in its README).
+
 **Progress:** **Chud is live on the App Store.** Builds 3–18 (Dec 1–2) got it through review:
 - **App Store prep:** app icon, support and privacy contact, privacy manifest, privacy policy links, a neutral permission button (Apple doesn't allow "Allow" buttons that push you to accept).
 - **Account deletion** that removes everything on the server, plus clear errors if it fails.
