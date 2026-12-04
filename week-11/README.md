@@ -1,6 +1,6 @@
 ## Week 11
 
-**Code:** the app and server live in [maggiesapplejuice/chud](https://github.com/maggiesapplejuice/chud) (private, jht9629-nyu is a collaborator). This folder holds the write-up for the week.
+**Code:** `ios/` is the SwiftUI app (open `ios/LeaveNow.xcodeproj`), `backend/` is the FastAPI server. Chud as of Nov 12 (chud commit `279c8d2`). Full history and setup steps: [maggiesapplejuice/chud](https://github.com/maggiesapplejuice/chud).
 
 ### Pivot: from SOS to Chud (a subway leave-time app)
 
@@ -18,6 +18,6 @@ My final project is now **Chud**, an app that tells you the exact second to walk
 5. **Lock Screen Live Activity** with a countdown about 20 minutes before.
 6. **Learns your walk:** after 5 trips, your real walking times replace the default guesses.
 
-**Progress:** onboarding, home address search, Today screen with the countdown, map of places, Lock Screen countdown. Hand-drawn graph-paper design. Event-aware notification wording (Claude, with a keyword fallback). Server on a free Google Cloud VM, 13 backend tests.
+**Progress:** onboarding, home address search, Today screen with the countdown, map of places, Lock Screen countdown. Hand-drawn graph-paper design. Event-aware notification wording (Claude, with a keyword fallback). Server on a free Google Cloud VM, 17 backend tests.
 
 **Problems:** MTA live data is messy (trains vanish from the feed, no signal underground), Google Calendar sign-in needs Google's approval, and alerts stop if the server goes down.

@@ -1,6 +1,6 @@
 ## Week 12
 
-**Code:** the app and server live in [maggiesapplejuice/chud](https://github.com/maggiesapplejuice/chud) (private, jht9629-nyu is a collaborator). This folder holds the write-up for the week.
+**Code:** `ios/` is the SwiftUI app (open `ios/LeaveNow.xcodeproj`), `backend/` is the FastAPI server. No new commits this week, so this is the same code as week 11 (chud commit `279c8d2`). Full history and setup steps: [maggiesapplejuice/chud](https://github.com/maggiesapplejuice/chud).
 
 **Progress:** No new commits this week. The plan was to use Chud for my own subway trips instead of adding features.
 

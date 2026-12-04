@@ -1,6 +1,6 @@
 ## Week 13
 
-**Code:** the app and server live in [maggiesapplejuice/chud](https://github.com/maggiesapplejuice/chud) (private, jht9629-nyu is a collaborator). This folder holds the write-up for the week.
+**Code:** `ios/` is the SwiftUI app (open `ios/LeaveNow.xcodeproj`), `backend/` is the FastAPI server. Chud as of Dec 2, build 18, the App Store version (chud commit `f298611`). Full history and setup steps: [maggiesapplejuice/chud](https://github.com/maggiesapplejuice/chud).
 
 **Progress:** **Chud is live on the App Store.** Builds 3–18 (Dec 1–2) got it through review:
 - **App Store prep:** app icon, support and privacy contact, privacy manifest, privacy policy links, a neutral permission button (Apple doesn't allow "Allow" buttons that push you to accept).

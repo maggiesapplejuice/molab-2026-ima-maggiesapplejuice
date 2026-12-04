@@ -1,0 +1,11 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0
+httpx[http2]>=0.27
+pyjwt[crypto]>=2.8
+icalendar>=6.0
+recurring-ical-events>=3.0
+gtfs-realtime-bindings>=1.0
+protobuf>=4.0
+pytest>=8.0
+anthropic>=1.0; python_version >= "3.10"

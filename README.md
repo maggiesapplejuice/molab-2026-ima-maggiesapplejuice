@@ -16,7 +16,7 @@
 | [`week-01`](week-01) – [`week-03`](week-03) | Swift playgrounds and first SwiftUI app |
 | [`week-04`](week-04) – [`week-09`](week-09) | SOS safety app, one Xcode project per week |
 | [`week-10`](week-10) | Final project proposal (SOS) |
-| [`week-11`](week-11) – [`week-13`](week-13) | Final project **Chud**: weekly write-ups. The code lives in its own repo: [maggiesapplejuice/chud](https://github.com/maggiesapplejuice/chud) (private, jht9629-nyu is a collaborator) |
+| [`week-11`](week-11) – [`week-13`](week-13) | Final project **Chud**: the app (`ios/`) and server (`backend/`) as of each week. Full history is in its own repo: [maggiesapplejuice/chud](https://github.com/maggiesapplejuice/chud) (private, jht9629-nyu is a collaborator) |
 
 ---
 ## Week 13
@@ -95,7 +95,7 @@ My final project is now **Chud**, an app that tells you the exact second to walk
 5. **Lock Screen Live Activity** with a countdown about 20 minutes before.
 6. **Learns your walk:** after 5 trips, your real walking times replace the default guesses.
 
-**Progress:** onboarding, home address search, Today screen with the countdown, map of places, Lock Screen countdown. Hand-drawn graph-paper design. Event-aware notification wording (Claude, with a keyword fallback). Server on a free Google Cloud VM, 13 backend tests.
+**Progress:** onboarding, home address search, Today screen with the countdown, map of places, Lock Screen countdown. Hand-drawn graph-paper design. Event-aware notification wording (Claude, with a keyword fallback). Server on a free Google Cloud VM, 17 backend tests.
 
 **Problems:** MTA live data is messy (trains vanish from the feed, no signal underground), Google Calendar sign-in needs Google's approval, and alerts stop if the server goes down.
 

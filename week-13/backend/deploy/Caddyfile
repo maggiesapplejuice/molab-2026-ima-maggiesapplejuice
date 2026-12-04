@@ -1,0 +1,4 @@
+# Replace with your hostname. No domain? Use <server-ip-with-dashes>.sslip.io, e.g. 34-75-1-2.sslip.io
+YOUR_HOSTNAME {
+	reverse_proxy 127.0.0.1:8787
+}

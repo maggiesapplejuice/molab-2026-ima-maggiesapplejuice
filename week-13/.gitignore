@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+backend/data/
+*.db
+.env
+*.p8
+.DS_Store
+ios/build/
+xcuserdata/
+DerivedData/
+ship/
