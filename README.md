@@ -16,7 +16,7 @@
 | [`week-01`](week-01) – [`week-03`](week-03) | Swift playgrounds and first SwiftUI app |
 | [`week-04`](week-04) – [`week-09`](week-09) | SOS safety app, one Xcode project per week |
 | [`week-10`](week-10) | Final project proposal (SOS) |
-| Weeks 11–14 | Final project **Chud** lives in its own repo: [maggiesapplejuice/chud](https://github.com/maggiesapplejuice/chud) (private, jht9629-nyu is a collaborator) |
+| [`week-11`](week-11) – [`week-13`](week-13) | Final project **Chud**: weekly write-ups. The code lives in its own repo: [maggiesapplejuice/chud](https://github.com/maggiesapplejuice/chud) (private, jht9629-nyu is a collaborator) |
 
 ---
 ## Week 13
